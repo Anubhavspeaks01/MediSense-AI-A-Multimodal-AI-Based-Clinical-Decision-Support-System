@@ -1,0 +1,65 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+npm-debug.log*
+yarn-error.log*
+
+# Data, medical documents & model weights (NEVER commit patient data or large weights)
+data/*
+!data/.gitkeep
+!data/README.md
+models/*
+!models/.gitkeep
+!models/README.md
+knowledge_base/documents/*
+!knowledge_base/documents/.gitkeep
+knowledge_base/index/*
+!knowledge_base/index/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.faiss
+*.pkl
+*.joblib
+
+# Temporary runtime uploads
+tmp/
+uploads/
+*.tmp
+
+# Notebooks & IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker / Logs
+*.log
+logs/

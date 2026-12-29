@@ -1,0 +1,38 @@
+{
+  "description": "Curated registry of authoritative public medical information sources planned for MediSense AI's bilingual RAG knowledge base. Verify redistribution/caching terms before ingesting full documents.",
+  "last_updated": "2026-12-30",
+  "sources": [
+    {
+      "id": "who-factsheets",
+      "source_org": "WHO",
+      "document_title": "World Health Organization — Health Topics & Fact Sheets",
+      "url": "https://www.who.int/news-room/fact-sheets",
+      "languages": ["en", "hi"],
+      "license_note": "Verify WHO terms of use and attribution requirements before caching."
+    },
+    {
+      "id": "medlineplus-topics",
+      "source_org": "MedlinePlus",
+      "document_title": "MedlinePlus — Health Topics & Laboratory Tests",
+      "url": "https://medlineplus.gov/lab-tests/",
+      "languages": ["en"],
+      "license_note": "U.S. National Library of Medicine public health education content; verify reuse policy."
+    },
+    {
+      "id": "nhs-conditions",
+      "source_org": "NHS",
+      "document_title": "NHS — Health A to Z",
+      "url": "https://www.nhs.uk/conditions/",
+      "languages": ["en"],
+      "license_note": "Check Open Government Licence / NHS website content terms before redistribution."
+    },
+    {
+      "id": "icmr-guidelines",
+      "source_org": "ICMR",
+      "document_title": "Indian Council of Medical Research — Guidelines & Publications",
+      "url": "https://www.icmr.gov.in/",
+      "languages": ["en", "hi"],
+      "license_note": "Verify ICMR publication attribution and reuse terms before ingestion."
+    }
+  ]
+}

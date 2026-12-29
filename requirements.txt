@@ -1,0 +1,31 @@
+# =============================================================================
+# MediSense AI — Core Backend & Pipeline Dependencies
+# Lightweight, CPU-friendly dependencies required to run the FastAPI server,
+# validate uploads, parse lab reports, run RAG chunking/evaluation, and execute
+# the test suite. Heavy ML/OCR/vector packages live in `requirements-ml.txt`.
+# =============================================================================
+
+# Web framework & ASGI server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Configuration & validation
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# HTTP client (configurable LLM providers & integration tests)
+httpx==0.28.1
+
+# Image & PDF processing
+pillow==11.1.0
+numpy==2.2.1
+pymupdf==1.25.1
+
+# Evaluation utilities
+scikit-learn==1.6.1
+
+# Testing & code quality
+pytest==8.3.4
+pytest-asyncio==0.25.0
+ruff==0.8.6

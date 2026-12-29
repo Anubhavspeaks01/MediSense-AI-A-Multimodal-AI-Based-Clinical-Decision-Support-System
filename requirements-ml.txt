@@ -1,0 +1,21 @@
+# =============================================================================
+# MediSense AI — Optional Heavy AI / ML / OCR / RAG Dependencies
+# Install after `requirements.txt` on a Python 3.11 / 3.12 environment or GPU
+# host (e.g., Google Colab or Docker) to enable full model training, inference,
+# image OCR, multilingual embeddings, and FAISS vector search.
+# =============================================================================
+
+# Module 1: Chest X-ray Analysis (DenseNet121 + Grad-CAM)
+torch==2.5.1
+torchvision==0.20.1
+opencv-python-headless==4.10.0.84
+
+# Module 2: Laboratory Report Intelligence (OCR Engines)
+# Note: install ONE PaddlePaddle wheel matching your hardware (CPU vs CUDA)
+paddlepaddle==2.6.2
+paddleocr==2.9.1
+easyocr==1.7.2
+
+# Module 3: Bilingual Medical RAG Chatbot
+sentence-transformers==3.3.1
+faiss-cpu==1.9.0.post1

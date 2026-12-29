@@ -6,7 +6,7 @@
 
 MediSense AI is a B.Tech final-year research-oriented capstone project in the Department of Computer Science & Engineering (Artificial Intelligence & Machine Learning) at **KIET Group of Institutions, Ghaziabad, Uttar Pradesh, India** (Academic Year 2026–27). The project aims to investigate and build an integrated, explainable multimodal clinical decision-support prototype combining chest radiograph analysis, automated laboratory report structuring, and bilingual (Hindi/English) citation-backed medical question answering.
 
-> **Repository Status Note (Initial Audit):** This repository is currently in the **pre-implementation / documentation stage**. Only this `README.md` exists in the workspace at this time. All AI modules, backend APIs, frontend interfaces, datasets, and evaluation benchmarks described below represent the **proposed architecture and research plan** unless explicitly marked as `Implemented`. No experimental results, model weights, or API endpoints are currently available.
+> **Repository Status Note:** MediSense AI now has a complete, modular **full-stack application scaffold and implemented pipelines** across `backend/`, `frontend/`, `modules/`, `scripts/`, `docker/`, and `docs/`. Automated backend tests pass (`35/35`). Optional heavy ML assets—trained DenseNet121 weights, PaddleOCR/EasyOCR runtimes, and populated FAISS knowledge-base indices—are intentionally **not fabricated or bundled**; until configured, each module reports an explicit, honest setup state. Experimental metrics remain **`Evaluation pending`**.
 
 ---
 
@@ -31,7 +31,7 @@ MediSense AI is a B.Tech final-year research-oriented capstone project in the De
 
 Only verifiable, non-fabricated informational badges are included below. Dynamic badges (CI status, code coverage, releases, license, stars) should be added only after the corresponding workflows and repository metadata are configured on GitHub.
 
-![Project Status](https://img.shields.io/badge/Status-Pre--Implementation-lightgrey)
+![Project Status](https://img.shields.io/badge/Status-Active%20Development-0f766e)
 ![Capstone](https://img.shields.io/badge/B.Tech%20Capstone-2026--27-blue)
 ![Institution](https://img.shields.io/badge/KIET%20Group%20of%20Institutions-CSE%20(AI%20%26%20ML)-informational)
 ![Languages](https://img.shields.io/badge/Target%20Languages-English%20%7C%20Hindi-success)
@@ -134,27 +134,26 @@ Every feature is tracked strictly against the **actual state of this repository*
 
 | Area | Feature | Status | Repository Evidence / Notes |
 | --- | --- | --- | --- |
-| Documentation | Initial project `README.md` with architecture & research plan | Implemented | [README.md](./README.md) |
-| Repository | Git repository initialization, `.gitignore`, `LICENSE`, CI workflows | In Progress | Git initialized and remote configured; `.gitignore`, `LICENSE`, and CI workflows not yet added |
-| Module 1: X-ray | Image preprocessing pipeline (OpenCV, Pillow) | Planned | No Python modules present |
-| Module 1: X-ray | DenseNet121 transfer-learning multi-label classifier (PyTorch) | Planned | No model code, notebooks, or weights present |
-| Module 1: X-ray | Grad-CAM explainability heatmap generation | Planned | No visualization code present |
-| Module 1: X-ray | Quantitative evaluation (Accuracy, Precision, Recall, F1, ROC-AUC) | Not Implemented | Evaluation pending |
-| Module 2: Lab Reports | PDF and scanned image ingestion | Planned | No ingestion pipeline present |
-| Module 2: Lab Reports | OCR extraction (EasyOCR / PaddleOCR) | Planned | No OCR code present |
-| Module 2: Lab Reports | Regex / NLP parameter, value, unit, and interval extraction | Planned | No parser present |
-| Module 2: Lab Reports | Out-of-range comparison and highlighting | Planned | No comparison logic present |
-| Module 2: Lab Reports | Quantitative evaluation (CER, WER, extraction accuracy) | Not Implemented | Evaluation pending |
-| Module 3: RAG Chatbot | Authoritative medical corpus curation (WHO, MedlinePlus, NHS, ICMR) | Planned | No documents or ingestion scripts present |
-| Module 3: RAG Chatbot | Text chunking & semantic embeddings (Sentence Transformers / BGE) | Planned | No embedding pipeline present |
-| Module 3: RAG Chatbot | FAISS vector index construction and retrieval | Planned | No index files or retrieval code present |
-| Module 3: RAG Chatbot | Bilingual (Hindi & English) citation-backed LLM generation | Planned | No LLM integration or prompt templates present |
-| Module 3: RAG Chatbot | RAG evaluation (retrieval relevance, faithfulness, citation accuracy) | Not Implemented | Evaluation pending |
-| Platform | FastAPI backend service and REST endpoints | Planned | No backend directory or API code present |
-| Platform | Frontend dashboard (React / Streamlit) | Planned | No frontend directory or UI code present |
-| Platform | Unified multimodal results view | Planned | Dependent on backend and all three modules |
-| Experiments | Trained checkpoints, experiment logs, and verified benchmarks | Not Implemented | Evaluation pending |
-| Deployment | Containerization / cloud deployment / demo URL | Not Implemented | No Dockerfiles or deployment manifests present |
+| Documentation | Project `README.md` and `docs/` technical guides | Implemented | [README.md](./README.md), [docs/](./docs/) |
+| Repository | Git repo, `.gitignore`, `.env.example`, `pyproject.toml`, Docker | Implemented | `.gitignore`, `.env.example`, `docker-compose.yml` (`LICENSE` pending) |
+| Module 1: X-ray | Image validation & preprocessing (Pillow, NumPy, optional OpenCV CLAHE) | Implemented | `modules/xray/preprocessing/image_processor.py` |
+| Module 1: X-ray | DenseNet121 architecture, checkpoint I/O & training pipeline | Implemented | `modules/xray/models/densenet.py`, `modules/xray/training/`, `scripts/train_xray.py` (weights pending) |
+| Module 1: X-ray | Grad-CAM explainability heatmap & overlay generator | Implemented | `modules/xray/explainability/gradcam.py` |
+| Module 1: X-ray | Evaluation script (Precision, Recall, F1, ROC-AUC, confusion matrix) | Implemented | `modules/xray/evaluation/metrics.py` (dataset run: Evaluation pending) |
+| Module 2: Lab Reports | PDF (`PyMuPDF`) and JPG/PNG ingestion | Implemented | `modules/lab_reports/ingestion/document_loader.py` |
+| Module 2: Lab Reports | Interchangeable OCR interface (`PaddleOCR` / `EasyOCR` adapters) | Implemented | `modules/lab_reports/ocr/` (optional installs via `requirements-ml.txt`) |
+| Module 2: Lab Reports | Regex / NLP parameter, value, unit, and interval extraction | Implemented | `modules/lab_reports/extraction/parser.py` |
+| Module 2: Lab Reports | Deterministic Low / Normal / High / Indeterminate flagging | Implemented | `modules/lab_reports/extraction/reference_range.py` |
+| Module 2: Lab Reports | Evaluation helpers (CER, WER, field extraction accuracy) | Implemented | `modules/lab_reports/evaluation/metrics.py` (benchmark: Evaluation pending) |
+| Module 3: RAG Chatbot | Source registry & ingestion loader with metadata provenance | Implemented | `knowledge_base/sources.json`, `modules/rag_chatbot/ingestion/` (full corpus pending) |
+| Module 3: RAG Chatbot | Devanagari-aware chunking & multilingual embeddings interface | Implemented | `modules/rag_chatbot/chunking/`, `modules/rag_chatbot/embeddings/` |
+| Module 3: RAG Chatbot | FAISS vector store + cosine retrieval + abstention gate | Implemented | `modules/rag_chatbot/retrieval/faiss_store.py`, `scripts/build_rag_index.py` (index pending) |
+| Module 3: RAG Chatbot | Bilingual prompts, configurable LLM providers & citation verifier | Implemented | `modules/rag_chatbot/prompts/`, `modules/rag_chatbot/generation/` |
+| Module 3: RAG Chatbot | Retrieval & citation validity evaluation helpers | Implemented | `modules/rag_chatbot/evaluation/metrics.py` (benchmark: Evaluation pending) |
+| Platform | FastAPI backend service & 5 versioned REST endpoints | Implemented | `backend/app/main.py`, `backend/app/api/v1/` |
+| Platform | React + Vite + TypeScript + Tailwind dashboard (8 pages) | Implemented | `frontend/src/` |
+| Experiments | Trained checkpoints & verified benchmark metrics | Not Implemented | Evaluation pending |
+| Deployment | Dockerfiles, Nginx reverse proxy & Docker Compose | Implemented | `docker/`, `docker-compose.yml` (cloud deployment pending) |
 
 ---
 
@@ -348,68 +347,79 @@ The table below explicitly distinguishes technologies currently present in the r
 
 ### Actual Current Structure
 
-Verified directly against `/Users/anubhavsingh/Medisense`:
-
 ```text
 Medisense/
-└── README.md
-```
-
-### Proposed Target Structure (`Planned — Not Yet Created`)
-
-The layout below is a recommended organizational blueprint for future development. None of these subdirectories or files exist yet:
-
-```text
-Medisense/
-├── .env.example                 # Placeholder environment variable template
-├── .gitignore                   # Ignore secrets, raw datasets, weights, caches
-├── LICENSE                      # To be selected by team & institution
-├── README.md                    # Project documentation (implemented)
-├── requirements.txt             # Python dependencies (or pyproject.toml)
-├── backend/                     # FastAPI application and service routers
+├── backend/
 │   ├── app/
-│   │   ├── main.py
-│   │   ├── api/
-│   │   ├── core/
-│   │   └── schemas/
-├── frontend/                    # React or Streamlit UI
+│   │   ├── api/v1/              # health, system, xray, laboratory, chatbot routers
+│   │   ├── core/                # config, structured logging, exceptions
+│   │   ├── middleware/          # request ID, security headers & safe access logging
+│   │   ├── schemas/             # Pydantic v2 request/response envelopes
+│   │   ├── services/            # Dependency-injected module services & container
+│   │   ├── utils/               # Magic-byte, MIME, size validation & temp cleanup
+│   │   └── main.py              # FastAPI app factory
+│   └── tests/                   # 35 pytest unit & API integration tests
+├── frontend/                    # React 18 + Vite + TypeScript + Tailwind CSS app
+│   └── src/
+│       ├── components/common/   # Reusable clinical UI primitives
+│       ├── context/             # SystemStatusContext & SessionActivityContext
+│       ├── layouts/             # Responsive sidebar & mobile drawer layout
+│       ├── pages/               # 8 pages wired to live backend endpoints
+│       ├── services/            # Typed Axios API clients
+│       ├── types/               # Shared TypeScript API interfaces
+│       ├── utils/               # Formatting & export helpers
+│       └── tests/               # Vitest + React Testing Library tests
 ├── modules/
-│   ├── xray/                    # DenseNet121 training, inference, Grad-CAM
-│   ├── lab_reports/             # OCR, Regex/NLP parsing, range comparison
-│   └── rag_chatbot/             # Corpus ingestion, embeddings, FAISS, LLM
-├── data/                        # Git-ignored local datasets & metadata notes
-├── knowledge_base/              # Manifests/scripts for curated public sources
-├── notebooks/                   # Exploratory analysis & Colab training notebooks
-├── tests/                       # Unit and integration tests
-└── docs/
-    └── assets/                  # Verified banner, screenshots, evaluation plots
+│   ├── xray/                    # preprocessing, models, explainability, inference, training, evaluation
+│   ├── lab_reports/             # ingestion, ocr, extraction, validation, evaluation
+│   └── rag_chatbot/             # ingestion, chunking, embeddings, retrieval, prompts, generation, evaluation
+├── knowledge_base/              # sources.json registry + git-ignored documents/ & index/
+├── data/                        # Git-ignored local dataset root + README
+├── models/                      # Git-ignored model checkpoint root + README
+├── scripts/                     # train_xray.py & build_rag_index.py CLIs
+├── docker/                      # Dockerfile.backend, Dockerfile.frontend, nginx.conf
+├── docs/                        # ARCHITECTURE.md, API.md, MODULES.md, DEPLOYMENT.md, DEVELOPMENT_PROGRESS.md
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── pyproject.toml               # Ruff & pytest configuration
+├── requirements.txt             # Core API, parsing & test dependencies
+├── requirements-ml.txt          # Optional heavy PyTorch, OCR, SBERT & FAISS deps
+└── README.md
 ```
 
 ---
 
 ## 14. Installation and Setup Instructions
 
-> **Important:** Because no source code, `requirements.txt`, `pyproject.toml`, or `package.json` exists in this repository yet, runnable installation commands **cannot be verified at this time**. Do not assume the dependency commands below are complete until manifests are committed.
-
-### Baseline Local Environment Template (`Pending Code & Manifests`)
-
-Once the repository is pushed to GitHub and dependency files are added, the expected setup workflow will follow this pattern:
+### 1. Clone and Create Python Virtual Environment
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Anubhavspeaks01/MediSense-AI-A-Multimodal-AI-Based-Clinical-Decision-Support-System.git
 cd MediSense-AI-A-Multimodal-AI-Based-Clinical-Decision-Support-System
 
-# 2. Create and activate a Python virtual environment
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate        # macOS / Linux
 # .venv\Scripts\activate         # Windows (PowerShell/CMD)
 
-# 3. Install Python dependencies (to be added once requirements.txt exists)
-# pip install -r requirements.txt
+pip install -r requirements.txt
+# Optional for trained weights, image OCR, multilingual embeddings & FAISS:
+# pip install -r requirements-ml.txt
 ```
 
-If a separate React frontend is selected instead of Streamlit, Node.js installation steps (`npm install` inside `frontend/`) will be documented after `package.json` is created.
+### 2. Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+### 3. Configure Environment
+
+```bash
+cp .env.example .env
+```
 
 ---
 
@@ -446,24 +456,47 @@ MAX_UPLOAD_SIZE_MB=
 
 ## 16. Running the Application
 
-> **Not Runnable Yet:** No backend server entrypoint, frontend entrypoint, or CLI script is currently implemented in this repository.
+### Backend API (FastAPI)
 
-Once implemented, this section will document verified startup commands for:
+```bash
+source .venv/bin/activate
+uvicorn backend.app.main:app --reload --port 8000
+```
 
-- **Backend API (FastAPI):** e.g., `uvicorn ...` command with exact module path, host, port, and OpenAPI docs URL (`/docs`).
-- **Frontend (React or Streamlit):** exact dev/run command and port.
-- **Health check verification:** exact command or request verifying all modules load cleanly.
-- **Offline / CPU vs. GPU modes:** verified flags or environment variables.
+Swagger UI: `http://localhost:8000/docs`
+
+### Frontend Dashboard (Vite + React)
+
+```bash
+cd frontend
+npm run dev
+```
+
+Application URL: `http://localhost:5173` (proxies `/api/*` to `http://localhost:8000`).
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for container configuration and optional ML dependency installation.
 
 ---
 
 ## 17. API Documentation
 
-**Currently Implemented Endpoints:** `0`
+**Currently Implemented Endpoints:** `5` (all under `/api/v1`)
 
-No FastAPI application or route definitions exist in this repository yet. In accordance with accurate documentation practice, no placeholder URL paths, HTTP schemas, or example payloads are listed as implemented.
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/v1/health` | Service liveness check |
+| `GET` | `/api/v1/system/status` | Module readiness, installed dependencies, missing prerequisites & upload limits |
+| `POST` | `/api/v1/xray/analyze` | Validate/preprocess PNG or JPEG radiograph; run DenseNet121 + Grad-CAM when configured |
+| `POST` | `/api/v1/laboratory/analyze` | Extract structured parameters from digital PDF (PyMuPDF) or scanned PDF/image (OCR) |
+| `POST` | `/api/v1/chatbot/query` | Submit English or Hindi medical query for grounded RAG retrieval and citation-backed response |
 
-Once `backend/` is created, this section will document verified endpoints, HTTP methods, request/response schemas, authentication (if any), validation limits, and error codes directly from the implemented FastAPI OpenAPI specification (`/docs`).
+Full details and error envelope format: [docs/API.md](./docs/API.md).
 
 ---
 
